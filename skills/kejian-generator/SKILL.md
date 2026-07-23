@@ -1,7 +1,7 @@
 ---
 name: kejian-generator
 description: |
-  课件生成助手（教师端）。当语文教师需要把教案或课题转化为可落地的课件骨架——幻灯片大纲、逐页精简文本、板书设计、配图建议时触发。本技能补"备课闭环最后一环"（教案→课件），输出 Markdown/JSON 结构化大纲，不直接生成 .pptx 文件，留接口给 md2ppt 类工具或教师手动排版。文本经 doc-review 收口，配图回查 article-illustration，品牌视觉回查品牌规范。This skill helps Chinese-language teachers convert lesson plans into structured slide outlines (page-by-page concise text, blackboard design, illustration suggestions) in Markdown/JSON format, without generating .pptx directly. Trigger on "帮我做课件""出一份课件大纲""这节课PPT怎么搭""幻灯片大纲""板书设计""课件骨架""教案转课件".
+  课件生成助手（教师端）。当语文教师需要把教案或课题转化为可落地的课件骨架——幻灯片大纲、逐页精简文本、板书设计、配图建议时触发。本技能补"备课闭环最后一环"（教案→课件），输出 Markdown/JSON 结构化大纲，不直接生成 .pptx 文件，留接口给 md2ppt 类工具或教师手动排版；支持风格预设（水墨国风/活泼彩绘/板书风）与分阶段生成（--outline/--prompts/--regenerate），并衔接 baoyu-slide-deck 等下游渲染。文本经 doc-review 收口，配图回查 article-illustration，品牌视觉回查品牌规范。This skill helps Chinese-language teachers convert lesson plans into structured slide outlines (page-by-page concise text, blackboard design, illustration suggestions) in Markdown/JSON format, without generating .pptx directly. Trigger on "帮我做课件""出一份课件大纲""这节课PPT怎么搭""幻灯片大纲""板书设计""课件骨架""教案转课件".
 version: 1.0.0
 author: 涛涛
 license: MIT
@@ -98,6 +98,33 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/kejian-ge
 5. **一致性**：全课件字体、配色、版式风格统一（回查品牌规范）。
 6. **服务教学目标**：每一页都要能回答"这页为哪个教学目标服务"，删掉无目标的装饰页。
 
+## 风格预设（可覆盖）
+
+默认沿用涛涛个人品牌（石青/杏黄/朱砂 + 思源字体）。教师可按课型指定或覆盖风格，本技能按课型自动推荐：
+
+| 风格预设 | 视觉特征 | 适用课型 |
+|---|---|---|
+| **简约青蓝**（默认） | 石青主色、杏黄辅色、朱砂强调；思源宋体标题 + 思源黑体正文；干净留白 | 现代文、议论文、说明文讲读 |
+| **水墨国风** | 墨色 + 宣纸留白、低饱和；衬线古风；意境优先 | 古诗文、散文、文言文 |
+| **活泼彩绘** | 高饱和多色块、圆润字体；插画感强 | 写作指导、名著导读、低学段 |
+| **板书风** | 粉笔质感、黑板底、手写感；去装饰 | 常规文言讲读、字词专项 |
+
+- 自动选则逻辑：输入课题后，依文体/课型命中上表；若命中多个，以教师显式指定为准。
+- 教师可完全自定义：指定后本技能不再推荐，直接采用其配色与字体。
+- 完整视觉参数见 `references/课件结构模板.md`「风格预设（可覆盖）」段。
+
+## 参数（分阶段生成）
+
+支持通过指令参数控制产物粒度，对应既有"单页/局部优化"用法：
+
+- `--audience {学段}`：受众学段（如 七年级 / 八年级 / 初中）。影响"学生视角"原则的具体措辞与文字量（低学段更口语、更短）。
+- `--slides {N}`：目标页数（建议 12-20）。把"12-20 页"节奏自检从固定上限变成可调目标。
+- `--outline`：只输出课件大纲（默认行为，守住"不生成 .pptx"边界）。
+- `--prompts`：除大纲外，额外输出每页配图提示词（供 article-illustration 或下游出图工具使用）。
+- `--regenerate {N[,M]}`：仅重生成指定页码（如 `--regenerate 3,5`），对应"单页/局部优化"用法。
+
+> 参数为可选；不指定时按默认（简约青蓝 + 自动选则 + 完整大纲）生成。
+
 ## 非目标（明确不做什么）
 
 - **不生成 .pptx 文件**：输出 Markdown/JSON 大纲，留接口给 md2ppt / Marp / reveal.js 或教师手动排版。
@@ -111,6 +138,15 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/kejian-ge
 - `k12-lesson-planning-zh` 未安装/无教案输入：接受教师口述课题 + 简要流程，按通用课件结构生成大纲。
 - `article-illustration` 未安装：配图建议降级为文字描述（"此处建议配一张……的图"），不生成具体配图方案。
 - `doc-review` 未安装：文本审核降级为内置基础检查（明显错字/语病），提示教师"完整审核建议安装 doc-review"。
+
+## 下游渲染（官方衔接，非本技能生成）
+
+本技能只输出大纲（Markdown/JSON），不生成 .pptx。教师可将大纲交给以下下游工具落地为 PPT：
+
+- **baoyu-slide-deck**（参考）：从大纲生成幻灯片图片并合并为 .pptx/.pdf，自带风格系统（含 `chalkboard` 板书风、`watercolor` 水彩、`vector-illustration` 等教育向预设）。kejian 的 JSON（`slides[].type/title/points/displayText`）可直接对接其 `#|Title|Type|Layout` 大纲结构。
+- **md2ppt / Marp / reveal.js**：消费 Markdown/JSON 大纲，一键转 PPT；适合纯排版、无图渲染需求。
+
+> 下游工具为"可选引用"，不内置、不拷贝进本仓库，符合"引用不拷贝"纪律。若直接复用 baoyu-slide-deck 具体 prompt 文案，需注明出处（MIT 许可）。
 
 ## 合规与版权
 
