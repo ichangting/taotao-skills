@@ -2,7 +2,7 @@
 name: kejian-generator
 description: |
   课件生成助手（教师端）。当语文教师需要把教案或课题转化为可落地的课件骨架——幻灯片大纲、逐页精简文本、板书设计、配图建议时触发。本技能补"备课闭环最后一环"（教案→课件），输出 Markdown/JSON 结构化大纲，不直接生成 .pptx 文件，留接口给 md2ppt 类工具或教师手动排版；支持风格预设（水墨国风/活泼彩绘/板书风）与分阶段生成（--outline/--prompts/--regenerate），并衔接 baoyu-slide-deck 等下游渲染。文本经 doc-review 收口，配图回查 article-illustration，品牌视觉回查品牌规范。This skill helps Chinese-language teachers convert lesson plans into structured slide outlines (page-by-page concise text, blackboard design, illustration suggestions) in Markdown/JSON format, without generating .pptx directly. Trigger on "帮我做课件""出一份课件大纲""这节课PPT怎么搭""幻灯片大纲""板书设计""课件骨架""教案转课件".
-version: 1.0.0
+version: 1.1.0
 author: 涛涛
 license: MIT
 display-name: 课件生成
