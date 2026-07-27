@@ -160,5 +160,6 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/kejian-ge
 - `references/课件结构模板.md`：锁死的输出格式（幻灯片大纲 + 逐页文本 + 板书 + 配图建议）。
 - `references/板书设计参考.md`：常见板书布局类型与适用场景。
 - `references/页面类型规范.md`：各页面类型（封面/目标/导入/新知/活动/练习/小结/作业/封底）的设计规范与文字量控制。
+- 课标全文与章节锚点：回查 `curriculum-standard/references/义务教育语文课程标准（2022年版）.md`（全仓库单一数据源；2022 版全文 + 行号锚点见 [curriculum-standard](../curriculum-standard/SKILL.md)，覆盖学段要求 / 学习任务群 / 学业质量）。
 
 > 上游依赖：`k12-lesson-planning-zh`（教案来源）、`article-illustration`（配图）、`doc-review`（文本收口）。缺失时降级提示，不报错中断。

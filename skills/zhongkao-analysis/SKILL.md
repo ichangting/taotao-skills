@@ -558,6 +558,10 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/zhongkao-
 
 ---
 
+## 课标对标
+
+- 课标全文与章节锚点：回查 `curriculum-standard/references/义务教育语文课程标准（2022年版）.md`（全仓库单一数据源；2022 版全文 + 行号锚点见 [curriculum-standard](../curriculum-standard/SKILL.md)，其中附录1「优秀诗文背诵推荐篇目」L977 为 7~9 年级背诵篇目权威来源，学业质量 L735 / 命题要求 L881 为剖析与命制依据）。
+
 *技能版本：2.0（框架模板版）*
 *更新时间：2026 年 4 月*
 *重要说明：本技能提供分析框架和模板，真题数据需从权威来源获取*

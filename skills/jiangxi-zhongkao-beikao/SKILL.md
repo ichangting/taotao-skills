@@ -181,6 +181,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/jiangxi-z
 - `references/真题分析/2025.md`：2025 年考点详析
 - `references/真题分析/三年对比与趋势.md`：三年结构对比、考点分布统计、命题趋势总结
 - `references/分析报告/`：13 份深度分析报告（趋势/五大题型专题/命题研究/评分标准/考情报告）
+- 课标全文与章节锚点：回查 `curriculum-standard/references/义务教育语文课程标准（2022年版）.md`（全仓库单一数据源；2022 版全文 + 行号锚点见 [curriculum-standard](../curriculum-standard/SKILL.md)，覆盖学段要求 / 学业质量 / 命题要求 L881）。
 
 > 完整真题原卷版权归江西省教育考试院，按仓库策略不随公开仓发布。
 > 数据按 [数据年度更新SOP](../../docs/数据年度更新SOP.md) 每年中考后核对更新。

@@ -99,5 +99,6 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/gushi-app
 - `references/手法库.md`：常见鉴赏术语 + 判定线索（按抒情/描写/修辞/表现/结构分组）。
 - `references/意象词典.md`：高频意象的常规含义与反例。
 - `references/鉴赏卡模板.md`：锁死的输出格式 + 定评 vs 商榷 规范。
+- 课标全文与章节锚点：回查 `curriculum-standard/references/义务教育语文课程标准（2022年版）.md`（全仓库单一数据源；2022 版全文 + 行号锚点见 [curriculum-standard](../curriculum-standard/SKILL.md)，其中附录1「优秀诗文背诵推荐篇目」L977 为 7~9 年级背诵篇目权威来源）。
 
 > 上游依赖：`guwen-cidian`（字词/通假/默写易错字）、`doc-review`（古文引用收口）。二者缺失时降级提示，不报错中断。

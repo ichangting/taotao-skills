@@ -512,5 +512,6 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/whole-boo
 - `references/昆虫记/`：2026 版教材整本书阅读导读 + 2024 版名著导读 + 26 篇分章批注 + 知识链接 + 江西省中考真题汇编。
 - `references/朝花夕拾.md`：鲁迅《朝花夕拾》全文。
 - `references/经典常谈/`：朱自清《经典常谈》13 篇分章笔记 + 原文 + 序 + 目录。
+- 课标全文与章节锚点：回查 `curriculum-standard/references/义务教育语文课程标准（2022年版）.md`（全仓库单一数据源；2022 版全文 + 行号锚点见 [curriculum-standard](../curriculum-standard/SKILL.md)，其中拓展型学习任务群「整本书阅读」见 L635，背诵篇目见附录1 L977）。
 
 > 水浒传、简·爱等超大全文未随技能发布，需要时请在教师私库取用；其余 8 部名著可按《12部必读名著导读总览》的骨架 + 自备公版文本深化。

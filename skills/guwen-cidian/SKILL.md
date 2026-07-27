@@ -119,5 +119,6 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/guwen-cid
 - `references/文言词表/`：核心文言词知识库（9 份，见上表）。
 - `references/古诗文基础/`：通假字 / 词类活用 / 古今异义 / 虚词 / 实词 / 特殊句式 / 句读 / 文化常识 / 默写易错字等结构化笔记（14 篇）。
 - `references/教材版本/`：统编教材版本对照表 + 版本差异与选用规则（2 篇）。
+- 课标全文与章节锚点：回查 `curriculum-standard/references/义务教育语文课程标准（2022年版）.md`（全仓库单一数据源；2022 版全文 + 行号锚点见 [curriculum-standard](../curriculum-standard/SKILL.md)，覆盖学段要求 / 学习任务群 / 学业质量）。
 
 > 词目、字形、义项须与基线一致；新增词目请套用 `词条标准模板`。
