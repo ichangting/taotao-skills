@@ -39,6 +39,8 @@ skill_inventory.py
 k12-test-output/
 
 # ===== WorkBuddy 内部文件（绝不公开）=====
+.workbuddy/
+_cardtest_lunyu/
 *.fallback.bak
 _user_meta.json
 _user_meta.json.fallback.bak
