@@ -7,7 +7,7 @@ author: 涛涛
 license: MIT
 display-name: 文稿审核
 category: 教研写作
-depends-on: [guwen-cidian]
+depends-on: [gushiwen]
 data-freshness: "2026-07"
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/doc-review
 ---
@@ -58,7 +58,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/doc-revie
 
 ### 第 3 步：古文引用审核（如适用）
 
-文中含古籍引用时，按 `references/审核清单.md` 中"古文引用专项审核"流程执行。数据回查 `guwen-cidian`；若 guwen-cidian 未安装，按降级策略处理（通用常识判硬伤，字义/版本标 ⚪）。
+文中含古籍引用时，按 `references/审核清单.md` 中"古文引用专项审核"流程执行。数据回查 `gushiwen`；若 gushiwen 未安装，按降级策略处理（通用常识判硬伤，字义/版本标 ⚪）。
 
 ### 第 4 步：格式审查（深度审核时）
 
@@ -127,7 +127,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/doc-revie
 
 ## 限制说明
 
-1. 本技能基于通用语文规范与 `guwen-cidian` 的文言语料，极冷门文献可能无法核实。
+1. 本技能基于通用语文规范与 `gushiwen` 的文言语料，极冷门文献可能无法核实。
 2. 学科专用术语（如跨到其他学科）需结合专业规范。
 3. 学术争议问题无定论时，注明存在不同观点，不强行统一。
 4. 审核是辅助，最终把关责任在作者本人。
@@ -137,5 +137,5 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/doc-revie
 ## 参考资料
 
 - `references/审核清单.md`：五关检查项、示例、判定规则、古文引用审核流程（知识层，独立更新）。
-- 文言字词/版本数据：见 `guwen-cidian` 技能（初中文言词典）。
+- 文言字词/版本数据：见 `gushiwen` 技能（初中文言词典）。
 - 变更历史：见 `CHANGELOG.md`。

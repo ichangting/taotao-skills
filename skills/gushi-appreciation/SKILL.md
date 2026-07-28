@@ -1,13 +1,13 @@
 ---
 name: gushi-appreciation
 description: |
-  古诗文鉴赏助手（教师端）。当用户（语文教师）需要为单篇古诗文生成结构化的鉴赏教学素材——意象分析、艺术手法、主旨情感、名句赏析、背诵默写易错字、中考考法链接，且必须区分"学界主流定评"与"教学可展开的讨论点"时触发。本技能只做"字词之上的鉴赏层"，字词/通假/默写易错字一律回查 guwen-cidian，古文引用经 doc-review 专项收口。This skill helps Chinese-language teachers produce structured appreciation material (imagery, technique, theme, famous-line analysis, exam links) for classical poems and prose, without giving a single "standard answer". Trigger on "这首诗怎么赏析""帮我分析意象""用了什么艺术手法""主旨情感是什么""名句赏析""这篇中考怎么考""古诗文鉴赏""出一份鉴赏卡".
+  古诗文鉴赏助手（教师端）。当用户（语文教师）需要为单篇古诗文生成结构化的鉴赏教学素材——意象分析、艺术手法、主旨情感、名句赏析、背诵默写易错字、中考考法链接，且必须区分"学界主流定评"与"教学可展开的讨论点"时触发。本技能只做"字词之上的鉴赏层"，字词/通假/默写易错字一律回查 gushiwen，古文引用经 doc-review 专项收口。This skill helps Chinese-language teachers produce structured appreciation material (imagery, technique, theme, famous-line analysis, exam links) for classical poems and prose, without giving a single "standard answer". Trigger on "这首诗怎么赏析""帮我分析意象""用了什么艺术手法""主旨情感是什么""名句赏析""这篇中考怎么考""古诗文鉴赏""出一份鉴赏卡".
 version: 1.0.0
 author: 涛涛
 license: MIT
 display-name: 古诗文鉴赏
 category: 文言古汉语
-depends-on: [guwen-cidian, doc-review]
+depends-on: [gushiwen, doc-review]
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/gushi-appreciation
 ---
 
@@ -15,7 +15,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/gushi-app
 
 ## 目的
 
-为一线语文教师提供**单篇古诗文**的鉴赏教学支持——从"字词"（guwen-cidian 已解决）往上走到**意象、手法、情感、考法**，帮教师快速组织赏析环节，且**始终区分"主流定评"与"可讨论点"**。
+为一线语文教师提供**单篇古诗文**的鉴赏教学支持——从"字词"（gushiwen 已解决）往上走到**意象、手法、情感、考法**，帮教师快速组织赏析环节，且**始终区分"主流定评"与"可讨论点"**。
 
 核心理念：**语文鉴赏本就多元，本技能不产出"唯一标准答案版"鉴赏**。它给教师的是结构化素材 + 可展开的争议点，最终的教学判断权在教师、在课堂。
 
@@ -27,16 +27,16 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/gushi-app
 - "这篇在江西/全国中考怎么考""默写易错字有哪些"（易错字回查 guwen）
 - 备课、公开课、整本书阅读里的古诗文专题、中考复习里的鉴赏题型梳理。
 
-## 与 guwen-cidian 的分工（单一数据源）
+## 与 gushiwen 的分工（单一数据源）
 
 | 层 | 谁负责 | 说明 |
 |---|---|---|
-| 字词含义 / 通假 / 古今异义 / 词类活用 / 一词多义 | **guwen-cidian** | 本技能**不复制**这些词库，需要时直接回查 `guwen-cidian/references/` |
-| 背诵默写易错字 | **guwen-cidian** | 回查 `guwen-cidian/references/古诗文基础/中考语文古诗文默写易错字.md` |
+| 字词含义 / 通假 / 古今异义 / 词类活用 / 一词多义 | **gushiwen** | 本技能**不复制**这些词库，需要时直接回查 `gushiwen/references/` |
+| 背诵默写易错字 | **gushiwen** | 回查 `gushiwen/references/古诗文基础/中考语文古诗文默写易错字.md` |
 | 意象 / 艺术手法 / 主旨情感 / 名句赏析 / 考法链接 | **本技能（gushi-appreciation）** | 新建 `references/意象词典.md`、`references/手法库.md` |
 | 古文引用核对（作者/篇目/原文） | **doc-review** | 输出前经 doc-review 古文引用专项收口 |
 
-> ⚠️ **严禁复制语料**：guwen 已有的通假字、词类活用、默写易错字等笔记，本技能一律"引用"不"拷贝"。若发现需要新增字词释义，应回到 guwen-cidian 增补，保持单一数据源。
+> ⚠️ **严禁复制语料**：guwen 已有的通假字、词类活用、默写易错字等笔记，本技能一律"引用"不"拷贝"。若发现需要新增字词释义，应回到 gushiwen 增补，保持单一数据源。
 
 ## 核心能力（MVP，四种用法）
 
@@ -49,7 +49,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/gushi-app
 3. **意象分析**：逐意象说明常规含义 + 在本篇的具体指向（参考 `references/意象词典.md`）。
 4. **艺术手法**：列出手法并给判定线索（参考 `references/手法库.md`），不堆术语。
 5. **名句赏析**：选 1–2 句做"字面 + 手法 + 情感"三层拆解。
-6. **背诵默写易错字**：回查 guwen-cidian 默写易错字表 + 通假字表，逐条标注。
+6. **背诵默写易错字**：回查 gushiwen 默写易错字表 + 通假字表，逐条标注。
 7. **中考链接**（可选）：回查 `jiangxi-zhongkao-beikao` / `wordfreq`（若已安装）；未安装则基于通用经验提示并标注"以当年真题为准"。
 8. **定评 vs 商榷**：单独一节，列出"学界主流定评"与"教学可展开的讨论点"。
 
@@ -90,15 +90,15 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/gushi-app
 
 - 意象词典新增意象：套用 `references/意象词典.md` 现有写法（常规含义 + 反例 + 代表诗句）。
 - 手法库新增术语：补"定义 + 判定线索 + 初中代表篇目"三栏。
-- 字词/通假/默写类内容：**回 guwen-cidian 增补**，本技能不另存。
+- 字词/通假/默写类内容：**回 gushiwen 增补**，本技能不另存。
 
 ## 参考资料（references/）
 
-本技能只持有"鉴赏层"数据，字词层全部回查 guwen-cidian：
+本技能只持有"鉴赏层"数据，字词层全部回查 gushiwen：
 
 - `references/手法库.md`：常见鉴赏术语 + 判定线索（按抒情/描写/修辞/表现/结构分组）。
 - `references/意象词典.md`：高频意象的常规含义与反例。
 - `references/鉴赏卡模板.md`：锁死的输出格式 + 定评 vs 商榷 规范。
 - 课标全文与章节锚点：回查 `curriculum-standard/references/义务教育语文课程标准（2022年版）.md`（全仓库单一数据源；2022 版全文 + 行号锚点见 [curriculum-standard](../curriculum-standard/SKILL.md)，其中附录1「优秀诗文背诵推荐篇目」L977 为 7~9 年级背诵篇目权威来源）。
 
-> 上游依赖：`guwen-cidian`（字词/通假/默写易错字）、`doc-review`（古文引用收口）。二者缺失时降级提示，不报错中断。
+> 上游依赖：`gushiwen`（字词/通假/默写易错字）、`doc-review`（古文引用收口）。二者缺失时降级提示，不报错中断。

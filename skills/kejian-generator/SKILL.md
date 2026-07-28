@@ -36,7 +36,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/kejian-ge
 | 配图规划与生成 | **article-illustration** | 本技能标注"此处建议配图"，具体配图方案回查 article-illustration |
 | 文本审核（课件文字零硬伤） | **doc-review** | 课件中所有文字输出前经 doc-review 收口 |
 | 品牌视觉（字体/配色） | **品牌规范** | 标题思源宋体、正文思源黑体、配色石青/杏黄/朱砂 |
-| 字词/古文内容准确性 | **guwen-cidian** | 课件涉及文言文字词时回查，确保无误 |
+| 字词/古文内容准确性 | **gushiwen** | 课件涉及文言文字词时回查，确保无误 |
 
 > ⚠️ 本技能不复制教案内容，不复制品牌规范，不复制配图方案——全部"引用"不"拷贝"。
 

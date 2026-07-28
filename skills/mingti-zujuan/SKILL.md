@@ -1,13 +1,13 @@
 ---
 name: mingti-zujuan
 description: |
-  命题组卷助手（教师端）。当初中语文教师需要命制完整试卷——周练卷、期中期末考试卷、中考模拟卷时触发。产出完整题目（题干+选项+参考答案+评分标准），输出 Word 文档（含题号、分值标注），打印即用。对标江西省中考语文卷面结构（120分/150分钟/25题/5大板块），覆盖七至九年级全学段，支持按教学进度/单元/考点范围定制。古文题目回查 guwen-cidian 确保字词准确，文本经 doc-review 收口。This skill helps junior-high Chinese teachers compose complete exam papers (weekly quiz, midterm/final, zhongkao mock) aligned with Jiangxi province exam format, outputting print-ready Word documents with answer keys. Trigger on "帮我出一套卷""命制周练卷""期中考试卷""中考模拟卷""组卷""出一套语文试卷""命题""单元检测卷".
+  命题组卷助手（教师端）。当初中语文教师需要命制完整试卷——周练卷、期中期末考试卷、中考模拟卷时触发。产出完整题目（题干+选项+参考答案+评分标准），输出 Word 文档（含题号、分值标注），打印即用。对标江西省中考语文卷面结构（120分/150分钟/25题/5大板块），覆盖七至九年级全学段，支持按教学进度/单元/考点范围定制。古文题目回查 gushiwen 确保字词准确，文本经 doc-review 收口。This skill helps junior-high Chinese teachers compose complete exam papers (weekly quiz, midterm/final, zhongkao mock) aligned with Jiangxi province exam format, outputting print-ready Word documents with answer keys. Trigger on "帮我出一套卷""命制周练卷""期中考试卷""中考模拟卷""组卷""出一套语文试卷""命题""单元检测卷".
 version: 1.0.0
 author: 涛涛
 license: MIT
 display-name: 命题组卷
 category: 评价考情
-depends-on: [guwen-cidian, doc-review, jiangxi-zhongkao-beikao]
+depends-on: [gushiwen, doc-review, jiangxi-zhongkao-beikao]
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/mingti-zujuan
 ---
 
@@ -33,11 +33,11 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/mingti-zu
 | 层 | 谁负责 | 说明 |
 |---|---|---|
 | 江西中考卷面结构/题型/分值/趋势 | **jiangxi-zhongkao-beikao** | 本技能回查其 `jiangxi-zhongkao-beikao/references/分析报告/考试结构.md`，不另存卷面数据 |
-| 文言文字词/通假/古今异义/词类活用 | **guwen-cidian** | 文言文题目的字词释义、选项设置回查词库，确保准确 |
+| 文言文字词/通假/古今异义/词类活用 | **gushiwen** | 文言文题目的字词释义、选项设置回查词库，确保准确 |
 | 文本审核（题干/选项/答案零硬伤） | **doc-review** | 所有题目文本输出前经 doc-review 四关审核 |
 | 命题/组卷/排版/答案 | **本技能（mingti-zujuan）** | 蓝图设计、题目生成、Word 渲染 |
 
-> ⚠️ **严禁复制语料**：jiangxi-zhongkao-beikao 的卷面结构数据、guwen-cidian 的字词数据，本技能一律"引用"不"拷贝"。
+> ⚠️ **严禁复制语料**：jiangxi-zhongkao-beikao 的卷面结构数据、gushiwen 的字词数据，本技能一律"引用"不"拷贝"。
 
 ## 核心能力（MVP，四种用法）
 
@@ -56,7 +56,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/mingti-zu
    - 生成双向细目表（考点×题型×分值×难度），供教师确认。
 3. **逐题生成**（Step 2）：
    - 按蓝图逐题生成：题干 + 选项（选择题）/ 答题空间（主观题）+ 分值标注。
-   - 文言文题目回查 guwen-cidian 确保字词准确。
+   - 文言文题目回查 gushiwen 确保字词准确。
    - 阅读文本为 AI 原创（不照搬现有文章），风格/难度匹配学段。
 4. **生成参考答案与评分标准**（Step 3）：
    - 客观题：标准答案。
@@ -64,7 +64,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/mingti-zu
    - 作文题：审题立意指引 + 评分等级标准（参照江西中考作文评分细则）。
 5. **文本收口**（Step 4）：
    - 全部题目文本经 doc-review 四关审核（文字差错/语法硬伤/用词精准/文风规范）。
-   - 古文引用回查 guwen-cidian。
+   - 古文引用回查 gushiwen。
 6. **渲染 Word**（Step 5）：
    - 调用 `scripts/render_paper.py` 生成 .docx（含密封线、题号、分值、答题区域）。
    - 试卷与答案分为两个文件（或同一文件答案附末尾，教师选择）。
@@ -109,7 +109,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/mingti-zu
 4. **难度梯度**：每套卷按 7:2:1（基础:中等:拔高）或教师指定比例分布。
 5. **考点覆盖**：按双向细目表确保考点不遗漏、不重复、不偏废。
 6. **语言规范**：题干表述准确、简洁、无歧义；选项设置合理（干扰项有迷惑性但确实错误）。
-7. **古文准确**：文言文题目中的字词释义、通假、活用等回查 guwen-cidian，不凭记忆。
+7. **古文准确**：文言文题目中的字词释义、通假、活用等回查 gushiwen，不凭记忆。
 8. **答案严谨**：主观题评分标准按点给分，列出可接受的替代答案；作文评分参照江西中考细则。
 
 ## 输出格式（锁死）
@@ -134,14 +134,14 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/mingti-zu
 
 - **不照搬真题**：可参考真题的题型结构与命题方向，但不复制原题。
 - **阅读文本原创**：现代文阅读的文章为 AI 原创，不使用受版权保护的现成文章。
-- **古诗文引用**：限于课标推荐篇目与公共领域古典文献，引用准确（回查 guwen-cidian）。
+- **古诗文引用**：限于课标推荐篇目与公共领域古典文献，引用准确（回查 gushiwen）。
 - **不向学生收费**：本技能定位免费公共资产。
 - **教师终审**：所有题目为"命题参考"，教师须审题后使用，对最终试卷负责。
 
 ## 降级策略
 
 - `jiangxi-zhongkao-beikao` 未安装：中考模拟卷降级为"通用中考格式"（标注"未对标江西最新真题，建议教师核对"）。
-- `guwen-cidian` 未安装：文言文题目降级为"基于通用文言知识生成，建议教师自行核对字词"。
+- `gushiwen` 未安装：文言文题目降级为"基于通用文言知识生成，建议教师自行核对字词"。
 - `doc-review` 未安装：文本审核降级为内置基础检查。
 
 > Word 输出由 AI 直接生成（内置 docx 能力），无需本机安装 Python。`scripts/render_paper.py` 为可选的独立批量渲染工具，供有 Python 环境的教师在 AI 助手外使用。
@@ -157,4 +157,4 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/mingti-zu
 
 - `scripts/render_paper.py`：将结构化试卷数据（JSON）渲染为 Word 文档（.docx），含密封线、题号、分值、答题区域。依赖 `python-docx`。
 
-> 上游依赖：`jiangxi-zhongkao-beikao`（卷面结构）、`guwen-cidian`（字词准确）、`doc-review`（文本收口）。缺失时降级提示，不报错中断。
+> 上游依赖：`jiangxi-zhongkao-beikao`（卷面结构）、`gushiwen`（字词准确）、`doc-review`（文本收口）。缺失时降级提示，不报错中断。

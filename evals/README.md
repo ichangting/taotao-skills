@@ -40,8 +40,9 @@
 
 | Rubric | 说明 |
 | :---- | :---- |
+| teacher-workflow/rubrics/ | 教学工作流评估：意图识别/技能链完整/条件分支/数据流注入/护栏收口（编排层专属） |
 | k12-lesson-planning-zh/rubrics/ | 备课助手评估：`shared.csv`（所有课型通用）+ `yuwen.csv`（语文专属） |
-| guwen-cidian/rubrics/ | 文言词典评估：词条/义项/串讲质量 |
+| gushiwen/rubrics/ | 文言词典评估：词条/义项/串讲质量 |
 | gushi-appreciation/rubrics/ | 古诗文鉴赏评估：意象/手法/鉴赏卡质量 |
 | doc-review/rubrics/ | 文稿审核评估：审核维度/引用核查/修改建议 |
 | zuowen-grading/rubrics/ | 作文批改评估：批改维度/评语/合规 |
@@ -94,7 +95,8 @@
 1. **课标替换**：CCSS/NGSS → 义务教育语文课程标准（2022年版）。
 2. **学科替换**：Math/ELA/Science/Social Studies → 文言文/古诗文/现代文/作文/阅读理解。
 3. **新增技能评估**：anticipated-misconceptions、formative-assessment、lesson-differentiation 三个从 Claude for Teachers 借鉴的技能同步建立评估清单。
-4. **中文教学特有检查**：文言文翻译准确性、古诗文意象/手法分析深度、作文批改不判分原则、文本复杂度匹配等。
+4. **编排层评估（原创）**：teacher-workflow 的 `orchestration.csv` 是 Anthropic k12-teacher-skills 未覆盖的评估类型——不评估内容质量，而评估"编排质量"（意图识别准确性、技能链完整性、数据流注入正确性、护栏收口自动化）。P/R/O/M 四桶被重新定义为：P=场景路由与教学逻辑、R=数据流与依赖完整性、O=链路展示格式、M=教师干预与降级。
+5. **中文教学特有检查**：文言文翻译准确性、古诗文意象/手法分析深度、作文批改不判分原则、文本复杂度匹配等。
 
 ---
 

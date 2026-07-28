@@ -8,7 +8,7 @@ version: 1.0.0
 author: 涛涛
 license: MIT
 display-name: 吕叔湘视角
-category: 文言古汉语
+category: 现代汉语
 data-freshness: "2026-04"
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/lvshuxiang-perspective
 disable-model-invocation: true

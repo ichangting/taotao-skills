@@ -73,7 +73,7 @@ Anthropic 为每个技能配了 **CSV 格式的评估清单**，分 4 个 bucket
 
 **定位**：备课设计域。教师说"学生学《岳阳楼记》会有哪些常见错误理解"时触发。
 **产出**：3-5 个常见迷思，每个含迷思描述+成因+3个诊断性问题+补救教学策略。
-**依赖**：guwen-cidian（文言文迷思数据）、gushi-appreciation（鉴赏迷思数据）。
+**依赖**：gushiwen（文言文迷思数据）、gushi-appreciation（鉴赏迷思数据）。
 **独特价值**：Claude for Teachers 的迷思预判是通用的数学/科学示例，本技能聚焦**语文教学特有的迷思**（文言文/古诗文/作文/阅读理解），这是 Anthropic 未覆盖的领域。
 
 ### 新技能 2：lesson-differentiation（分层教学）
@@ -81,19 +81,19 @@ Anthropic 为每个技能配了 **CSV 格式的评估清单**，分 4 个 bucket
 **定位**：备课设计域。教师说"这篇课文分层教学怎么设计"时触发。
 **产出**：1 教师分层计划 + 3 学生分层材料（below/at/above），从同一 JSON 渲染。
 **设计**：借鉴 Anthropic R1-R8 规则，适配语文分层（阅读难度/写作支架/文言翻译分层）。
-**依赖**：k12-lesson-planning-zh（共享渲染脚本）、guwen-cidian、gushi-appreciation。
+**依赖**：k12-lesson-planning-zh（共享渲染脚本）、gushiwen、gushi-appreciation。
 **独特价值**：Anthropic 分层面向数学/科学/社科，本技能专注语文分层教学法。
 
 ### 新技能 3：formative-assessment（形成性测评）
 
 **定位**：评价考情域。教师说"出一套《岳阳楼记》理解检查题"时触发。
 **产出**：对标课标的两档难度小测（Part A 核心+Part B 拓展）+ 答案key含教师判定指引 + 快速形成性判读。
-**依赖**：jiangxi-zhongkao-beikao（考法数据）、guwen-cidian（字词考点）。
+**依赖**：jiangxi-zhongkao-beikao（考法数据）、gushiwen（字词考点）。
 **独特价值**：区别于命题组卷（整卷），本技能专注**单课/单篇的轻量形成性检查**，5-10题，即测即判。
 
 ### 评估框架：taotao-skills evals/
 
-在仓库根目录建 `evals/` 目录，为每个核心技能配 CSV rubric，分 P/R/O/M 四桶。首批覆盖：k12-lesson-planning-zh、guwen-cidian、doc-review、gushi-appreciation、zuowen-grading。
+在仓库根目录建 `evals/` 目录，为每个核心技能配 CSV rubric，分 P/R/O/M 四桶。首批覆盖：k12-lesson-planning-zh、gushiwen、doc-review、gushi-appreciation、zuowen-grading。
 
 ---
 

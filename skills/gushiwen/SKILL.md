@@ -1,17 +1,17 @@
 ---
-name: guwen-cidian
+name: gushiwen
 description: |
   中学文言文词汇助手（自包含）。当用户需要查清文言文里的字词含义、做一词多义辨析、识别通假字/古今异义/词类活用、串讲句子或课文、核对统编教材版本、或针对江西中考高频文言词做速查与自测时触发。覆盖初中统编教材与江西中考真题语料。This skill helps middle-school students and teachers look up classical Chinese (文言文) vocabulary, disambiguate polysemous characters, spot 通假字/古今异义/词类活用, parse sentences, and verify textbook editions. Trigger on "这个词什么意思""之字怎么解释""通假字""古今异义""词类活用""这句古文怎么翻译""中考文言文高频词""一词多义""这篇用的哪个版本"。
 version: 2.0.0
 author: 涛涛
 license: MIT
-display-name: 文言词典
+display-name: 古诗文
 category: 文言古汉语
 data-freshness: "2026-07"
-homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/guwen-cidian
+homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/gushiwen
 ---
 
-# 初中文言词典（guwen-cidian）
+# 初中文言词典（gushiwen）
 
 ## 目的
 

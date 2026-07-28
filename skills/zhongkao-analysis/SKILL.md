@@ -8,6 +8,7 @@ license: MIT
 display-name: 中考分析
 category: 评价考情
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/zhongkao-analysis
+depends-on: [curriculum-standard]
 ---
 
 
@@ -541,20 +542,12 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/zhongkao-
 
 ---
 
-## 附录：江西省中考语文试卷结构参考
+## 附录：试卷结构参考
 
-⚠️ **以下结构仅供参考，请以当年官方发布的考试说明为准**
+⚠️ 本技能为通用框架，不内置任何地区的试卷结构数据。
 
-| 板块 | 题型 | 分值参考 |
-|------|------|----------|
-| 一、语言知识与运用 | 选择题 + 填空题 | 约 24 分 |
-| 二、古诗文阅读 | 选择题 + 翻译 + 默写 | 约 24 分 |
-| 三、现代文阅读 | 记叙文/议论文 + 非连续性文本 | 约 30 分 |
-| 四、综合性学习 | 综合实践题 | 约 12 分 |
-| 五、写作 | 作文 | 50 分 |
-| **总分** | | **120 分** |
-
-**古诗文背诵篇目**：以江西省教育考试院当年发布的《考试说明》为准（通常 61 篇左右）
+- 若你教**江西**，请直接回查 `jiangxi-zhongkao-beikao` 技能中的江西卷面结构数据（全仓库单一数据源）。
+- 若你教**其他地区**，请从当地教育考试院发布的考试说明获取并填入模板 1。
 
 ---
 

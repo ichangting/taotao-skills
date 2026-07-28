@@ -7,7 +7,7 @@ author: 涛涛
 license: MIT
 display-name: 形成性测评
 category: 评价考情
-depends-on: [guwen-cidian, jiangxi-zhongkao-beikao]
+depends-on: [gushiwen, jiangxi-zhongkao-beikao]
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/formative-assessment
 ---
 
@@ -18,6 +18,8 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/formative
 为单篇课文或单个知识点生成**即测即判**的轻量理解检查题。核心理念：聚焦诊断而非打分——快速判断"学生哪里没懂、需要重教什么"。课尾 5 分钟、一个知识点讲完几分钟就能用上，区别于命题组卷的整卷模拟，专注单课单篇的即时形成性检查，设计借鉴 Claude for Teachers 的 formative assessment。
 
 ## 何时使用
+
+> **路由指引**：如果你是想"测一下学生学没学会"（考点驱动）→ 用本技能；如果是想"预判学生会错在哪"（迷思驱动）→ 用 `anticipated-misconceptions`。本技能从课标考点正向出题，而非从迷思反推。
 
 - 课尾出口小测："这课学完了，测一下""出口小测""exit ticket"
 - 新课前摸底："明天讲《岳阳楼记》，先看看前置知识够不够"
@@ -36,7 +38,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/formative
 | 输出 | 检查题 + 答案key + 教师判定指引 + 快速判读 | Word 试卷 + 答案 + 评分标准 | 批改参考报告 |
 | 评分 | 面向诊断、面向教学行动 | 含分值与评分标准 | 等级建议、教师终审 |
 
-> 课标考法数据回查 `jiangxi-zhongkao-beikao`；文言字词考点回查 `guwen-cidian`。本技能"引用"上游数据，保持单一数据源。
+> 课标考法数据回查 `jiangxi-zhongkao-beikao`；文言字词考点回查 `gushiwen`。本技能"引用"上游数据，保持单一数据源。
 
 ## 核心能力（三种模式）
 
@@ -45,7 +47,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/formative
 输入一篇课文或一个知识点 + 年级，产出结构化检查题。格式锁死见 `references/检查题模板.md`。
 
 1. **确认参数**：课文/知识点（如《岳阳楼记》全文、"词类活用"概念）+ 年级册次 + 课时进度（刚学完 / 次日复习 / 单元中段）。
-2. **生成 Part A 核心概念（5-6 题，基础层）**：客观题为主，检查字词、释义、默写、基本理解；文言字词考点回查 `guwen-cidian`；每题标注 reveal tag。
+2. **生成 Part A 核心概念（5-6 题，基础层）**：客观题为主，检查字词、释义、默写、基本理解；文言字词考点回查 `gushiwen`；每题标注 reveal tag。
 3. **生成 Part B 拓展思维（3-4 题，推理层）**：主观题为主，检查推理、迁移、评价、鉴赏；对标 `jiangxi-zhongkao-beikao` 考法；开放题写"接受任何体现关键推理的答案"。
 4. **生成答案 key + 教师判定指引**：每题给出答案 + reveal tag + "它揭示的学生理解什么"；开放题写可接受的替代表述方向。
 5. **生成快速形成性判读**：Part A 大致正确 → 学生已就绪、进入 Part B；Part A 错过某题 → 重教该题对应概念；Part B 弱 → 重教核心推理路径。
@@ -61,7 +63,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/formative
 - Part A 5-6 题且 Part B 3-4 题。
 - 每题有 reveal tag，答案 key 含教师判定指引。
 - 快速判读 ≥ 3 条，每条映射到具体题目与教学行动。
-- 文言字词题已回查 `guwen-cidian`；课标对标已回查 `jiangxi-zhongkao-beikao`。
+- 文言字词题已回查 `gushiwen`；课标对标已回查 `jiangxi-zhongkao-beikao`。
 
 ### 模式二：出口小测（Exit Ticket）
 
@@ -103,7 +105,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/formative
 ## 出题原则
 
 1. **对标课标条目**：回查 `jiangxi-zhongkao-beikao` 的考法数据，题目对标具体考点。
-2. **文言字词回查**：涉及文言字词的题回查 `guwen-cidian`，释义、通假、活用准确。
+2. **文言字词回查**：涉及文言字词的题回查 `gushiwen`，释义、通假、活用准确。
 3. **两档难度区分**：Part A 检查"记住了吗"（字词 / 释义 / 背诵 / 基本理解），Part B 检查"理解了吗"（推理 / 迁移 / 评价）。
 4. **reveal tag 是核心**：每题标注它揭示什么，教师扫一眼题目即知这题在测什么。
 5. **快速判读可操作**：把题目结果直接映射到教学行动（重教什么、进入什么），给具体动作。
@@ -115,13 +117,13 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/formative
 
 - 课标条目引自《义务教育语文课程标准（2022 年版）》官方文件，逐字引用、标明出处。
 - 真题例句保留年份标注，引用回查 `jiangxi-zhongkao-beikao`。
-- 文言字词释义回查 `guwen-cidian`，遇争议注明"以教材 / 江西省教育考试院当年发布为准"。
+- 文言字词释义回查 `gushiwen`，遇争议注明"以教材 / 江西省教育考试院当年发布为准"。
 - 品牌声音参考 `../../docs/品牌声音与品牌规范.md`（准确、干净、不浮夸）。
 - 教师终审：所有检查题为"教学参考"，教师审题后使用，对最终课堂判定负责。
 
 ## 降级策略
 
-- `guwen-cidian` 未安装：文言字词题降级为"基于通用文言知识生成，建议教师自行核对字词"。
+- `gushiwen` 未安装：文言字词题降级为"基于通用文言知识生成，建议教师自行核对字词"。
 - `jiangxi-zhongkao-beikao` 未安装：课标对标降级为"按课标通用维度出题，未对标江西最新考法，建议教师核对"。
 
 ## 参考资料（references/）
@@ -129,4 +131,4 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/formative
 - `references/检查题模板.md`：三种模式（标准形成性检查 / 出口小测 / 诊断性前测）的完整模板 + reveal tag 设计指南 + 快速判读设计指南。
 - 课标全文与章节锚点：回查 `curriculum-standard/references/义务教育语文课程标准（2022年版）.md`（全仓库单一数据源；2022 版全文 + 行号锚点见 [curriculum-standard](../curriculum-standard/SKILL.md)，覆盖学段要求 / 学业质量 / 命题依据）。
 
-> 上游依赖：`guwen-cidian`（文言字词考点）、`jiangxi-zhongkao-beikao`（课标考法数据）。缺失时降级提示，保持流程继续运行。
+> 上游依赖：`gushiwen`（文言字词考点）、`jiangxi-zhongkao-beikao`（课标考法数据）。缺失时降级提示，保持流程继续运行。

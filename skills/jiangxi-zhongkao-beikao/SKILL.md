@@ -9,6 +9,7 @@ display-name: 江西中考备考
 category: 评价考情
 data-freshness: "2025-07"
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/jiangxi-zhongkao-beikao
+depends-on: [curriculum-standard]
 ---
 
 # 江西省中考备考技能

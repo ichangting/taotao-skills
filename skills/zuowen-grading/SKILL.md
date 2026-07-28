@@ -7,7 +7,7 @@ author: 涛涛
 license: MIT
 display-name: 作文批改
 category: 评价考情
-depends-on: [doc-review, guwen-cidian]
+depends-on: [doc-review, gushiwen]
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/zuowen-grading
 ---
 
@@ -33,11 +33,11 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/zuowen-gr
 | 层 | 谁负责 | 说明 |
 |---|---|---|
 | 语言层审核（语病/错别字/用词/文风） | **doc-review** | 本技能复用 doc-review 四关审核逻辑做"语言关"，不另建规则 |
-| 古文/古诗引用核对 | **guwen-cidian** | 学生作文中引用的文言词句、古诗文句，回查 guwen-cidian 验证准确性 |
+| 古文/古诗引用核对 | **gushiwen** | 学生作文中引用的文言词句、古诗文句，回查 gushiwen 验证准确性 |
 | 内容/结构/立意/亮点/升格 | **本技能（zuowen-grading）** | 维度评分、夹批、评语、升格示例 |
 | 考情对标（可选） | **jiangxi-zhongkao-beikao** | 若已安装，可对标中考评分维度与近年命题趋势 |
 
-> ⚠️ **严禁复制语料**：doc-review 已有的审核清单、guwen-cidian 已有的字词数据，本技能一律"引用"不"拷贝"。
+> ⚠️ **严禁复制语料**：doc-review 已有的审核清单、gushiwen 已有的字词数据，本技能一律"引用"不"拷贝"。
 
 ## 核心能力（MVP，五种用法）
 
@@ -106,16 +106,16 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/zuowen-gr
 
 ### 用法五：古文引用审校
 
-学生作文中引用了古诗文，回查 guwen-cidian 验证：
+学生作文中引用了古诗文，回查 gushiwen 验证：
 - 引文是否准确（有无错字/漏字/张冠李戴）
 - 用法是否恰当（语境是否匹配原意）
 - 标注"引用正确""引用有误（附正确版本）""用法可商榷"。
 
 **完成标准**：
-- 学生作文中每条古诗文引用已逐条回查 guwen-cidian 验证（无遗漏）。
+- 学生作文中每条古诗文引用已逐条回查 gushiwen 验证（无遗漏）。
 - 每条引用已标注"引用正确"/"引用有误（附正确版本）"/"用法可商榷"三者之一。
 - 验证覆盖引文准确性（错字/漏字/张冠李戴）+ 用法恰当性（语境是否匹配原意）。
-- 若 guwen-cidian 未安装，降级为"疑似引用，建议教师自行核对"，不做确定性判断（不将错就错）。
+- 若 gushiwen 未安装，降级为"疑似引用，建议教师自行核对"，不做确定性判断（不将错就错）。
 
 ## 输出格式（锁死）
 
@@ -142,12 +142,12 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/zuowen-gr
 - **具体可操作**：问题描述具体到句/段，修改方向可操作，不说空话（如"语言需加强"→ 改为"第 3 段连续 4 个'然后'，建议用时间词/动作衔接替换"）。
 - **对标课标与考情**：评分维度参照《义务教育语文课程标准（2022 年版）》写作目标；若已安装 jiangxi-zhongkao-beikao，可对标江西中考作文评分维度。
 - **语言层复用 doc-review**：语病/错字/用词问题走 doc-review 四关逻辑，保持全库审核标准一致。
-- **古文引用回查 guwen-cidian**：学生引用的古诗文句，验证准确性，避免"将错就错"。
+- **古文引用回查 gushiwen**：学生引用的古诗文句，验证准确性，避免"将错就错"。
 
 ## 降级策略
 
 - `doc-review` 未安装：语言层审核降级为内置基础检查（明显错字/语病），提示教师"完整语言审核建议安装 doc-review"。
-- `guwen-cidian` 未安装：古文引用审校降级为"疑似引用，建议教师自行核对"，不做确定性判断。
+- `gushiwen` 未安装：古文引用审校降级为"疑似引用，建议教师自行核对"，不做确定性判断。
 - `jiangxi-zhongkao-beikao` 未安装：考情对标省略，仅按课标通用维度评估。
 
 ## 参考资料（references/）
@@ -156,4 +156,4 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/zuowen-gr
 - `references/评语模板.md`：鼓励型/严谨型评语的结构模板与措辞范例。
 - `references/批改报告模板.md`：锁死的输出格式（全维度批改参考报告）。
 
-> 上游依赖：`doc-review`（语言层四关审核）、`guwen-cidian`（古文引用审校）。二者缺失时降级提示，不报错中断。
+> 上游依赖：`doc-review`（语言层四关审核）、`gushiwen`（古文引用审校）。二者缺失时降级提示，不报错中断。

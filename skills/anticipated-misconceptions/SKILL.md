@@ -7,7 +7,7 @@ author: 涛涛
 license: MIT
 display-name: 迷思预判
 category: 备课设计
-depends-on: [guwen-cidian, gushi-appreciation]
+depends-on: [gushiwen, gushi-appreciation]
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/anticipated-misconceptions
 ---
 
@@ -19,6 +19,8 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/anticipat
 
 ## 何时使用
 
+> **路由指引**：如果你是想"预判学生会错在哪"（迷思驱动）→ 用本技能；如果是想"测一下学生学没学会"（考点驱动）→ 用 `formative-assessment`。本技能模式三虽也产出诊断题，但设计起点是"从迷思反推题目"，而非"从考点正向出题"。
+
 - 备课时想"这篇课文学生会有什么问题""这个知识点学生容易怎么理解错"。
 - 设计课堂讨论题，让学生在讨论中暴露思维模型而非靠判断题蒙混。
 - 设计诊断性小测，用题目揭示"学生究竟理解了什么"。
@@ -28,7 +30,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/anticipat
 
 | 迷思类别 | 权威数据源 | 本技能职责 |
 |----------|-----------|-----------|
-| 文言字词迷思（之/其/而误用、通假字误判、词类活用漏判、古今异义、特殊句式） | 回查 `guwen-cidian` | 只记迷思模式与诊断题，字词义项/判定回查不复制 |
+| 文言字词迷思（之/其/而误用、通假字误判、词类活用漏判、古今异义、特殊句式） | 回查 `gushiwen` | 只记迷思模式与诊断题，字词义项/判定回查不复制 |
 | 古诗文鉴赏迷思（意象套用、主旨窄化、手法堆砌、赏析套路） | 回查 `gushi-appreciation` | 只记迷思模式与诊断题，意象/手法判定回查不复制 |
 | 作文迷思、阅读理解迷思 | 本技能持有 | 迷思库即单一数据源 |
 
@@ -79,7 +81,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/anticipat
 **流程**：
 1. 教师指定类别（文言字词类 / 古诗文鉴赏类 / 作文类 / 阅读理解类）。
 2. 查 `references/迷思库.md` 对应分类，列出该类全部迷思的名称与"学生怎么错"摘要。
-3. 字词类与鉴赏类的权威释义/判定，回查 `guwen-cidian` / `gushi-appreciation` 后再给教师。
+3. 字词类与鉴赏类的权威释义/判定，回查 `gushiwen` / `gushi-appreciation` 后再给教师。
 
 **完成标准**：已回查 `references/迷思库.md` 对应类别；列出的迷思与库记录一致；涉及字词/鉴赏判定处已回查兄弟技能、给出的说法与权威源一致。
 
@@ -115,7 +117,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/anticipat
 ## 参考资料
 
 - `references/迷思库.md`：四大类 20 个常见迷思（学生怎么错 / 为什么错 / 诊断线索），本技能迷思数据层。
-- 文言字词义项/通假/活用/古今异义/句式：回查 [guwen-cidian](../guwen-cidian/SKILL.md)。
+- 文言字词义项/通假/活用/古今异义/句式：回查 [gushiwen](../gushiwen/SKILL.md)。
 - 意象常规含义与反例、手法判定线索：回查 [gushi-appreciation](../gushi-appreciation/SKILL.md)。
 - 品牌声音与规范：见 `../../docs/品牌声音与品牌规范.md`。
 - 课标全文与章节锚点：回查 `curriculum-standard/references/义务教育语文课程标准（2022年版）.md`（全仓库单一数据源；2022 版全文 + 行号锚点见 [curriculum-standard](../curriculum-standard/SKILL.md)，覆盖核心素养 / 学段要求 / 学习任务群 / 学业质量 / 命题依据）。

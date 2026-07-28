@@ -9,6 +9,7 @@ display-name: 跨学科设计
 category: 备课设计
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/interdisciplinary-learning
 data-freshness: "2026-04"
+depends-on: [curriculum-standard]
 ---
 
 # 语文跨学科学习设计技能

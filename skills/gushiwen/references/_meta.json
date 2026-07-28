@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "last_verified": "2026-07-20",
-  "description": "guwen-cidian 参考资料数据底座版本锚。下游技能（doc-review、gushi-appreciation、wangli-perspective）引用本目录数据时，可先读取本文件确认版本兼容性。",
+  "description": "gushiwen 参考资料数据底座版本锚。下游技能（doc-review、gushi-appreciation、wangli-perspective）引用本目录数据时，可先读取本文件确认版本兼容性。",
   "collections": {
     "文言词表": {
       "path": "文言词表/",

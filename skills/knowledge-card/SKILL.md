@@ -3,7 +3,7 @@ name: knowledge-card
 description: |
   教学知识卡片生成器。用户输入任意教学内容（一段文字、一组词条、一篇目、一个人物、一个考点），
   本技能自动判定卡片类型，产出适合课堂投屏与黑白打印的知识卡片。
-  支持四类卡片：① 字词卡（文言/字词释义辨析，复用 guwen-cidian）；② 名著人物卡（12 部必读名著，
+  支持四类卡片：① 字词卡（文言/字词释义辨析，复用 gushiwen）；② 名著人物卡（12 部必读名著，
   复用 whole-book-reading）；③ 古诗文默写卡（名句+易错字，复用 gushi-appreciation）；
   ④ 通用考点卡（知识点/题型/答题模板，复用 zhongkao-analysis）。
   输出四种格式：A4 单页多卡打印版（带裁切线）、HTML 可翻面预览版、Word 卡片包（.docx）、单卡长图（PNG）。
@@ -42,11 +42,11 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/knowledge
 1. **判定卡片类型与风格**（见下表 + 视觉规范）。类型：用户已指定则直接用；未指定则自动推断；**推断不确定时，用一道选择题追问一次**，确认后再生成。风格与密度：默认 `elegant` + `balanced`；若用户明确要"水墨风/活泼/板书/密集"，写入 `meta.style` / `meta.density`。
    **完成标准**：卡片类型已确定且为四类之一（字词卡/名著人物卡/古诗文默写卡/通用考点卡）；用户已指定类型时直接采用未追问，未指定但可推断时已记录推断依据，推断不确定时已用一道选择题（给 2–3 个候选）追问确认并收到答复；`meta.style` 已设定（默认 `elegant` 或用户指定值）；`meta.density` 已设定（默认 `balanced` 或用户指定值）。
 2. **萃取内容**：按对应模板（见 `references/`）填字段。深内容优先复用兄弟技能：
-   - 字词考义 → 调 `guwen-cidian`（已有「字词卡片模板」）
+   - 字词考义 → 调 `gushiwen`（已有「字词卡片模板」）
    - 名著人物 → 查 `whole-book-reading` 的 12 部必读名著素材
    - 古诗文默写/易错字 → 查 `gushi-appreciation` 的默写易错字
    - 考点/题型/答题模板 → 查 `zhongkao-analysis` / `jiangxi-zhongkao-beikao`
-   **完成标准**：已按对应模板（`references/` 下字词卡/名著人物卡/古诗文默写卡/通用考点卡模板）的字段清单逐项填充，无字段留空；字词考义已回查 `guwen-cidian`、名著人物已回查 `whole-book-reading`、古诗文默写及易错字已回查 `gushi-appreciation`、考点题型答题模板已回查 `zhongkao-analysis` / `jiangxi-zhongkao-beikao`；双面卡（默写卡）的正面与背面字段均已填充完整。
+   **完成标准**：已按对应模板（`references/` 下字词卡/名著人物卡/古诗文默写卡/通用考点卡模板）的字段清单逐项填充，无字段留空；字词考义已回查 `gushiwen`、名著人物已回查 `whole-book-reading`、古诗文默写及易错字已回查 `gushi-appreciation`、考点题型答题模板已回查 `zhongkao-analysis` / `jiangxi-zhongkao-beikao`；双面卡（默写卡）的正面与背面字段均已填充完整。
 3. **生成 `cards.json`**：严格按下方 Schema 输出（这是唯一数据源，四种格式都从它渲染）。
    **完成标准**：`cards.json` 符合上方 Schema 规范；`meta` 含 `title`/`style`/`density`/`source_note` 四项且 `source_note` 不含真实校名/人名/专业名；`cards` 数组非空；每张卡的 `type` 为四类之一且 `title`/`fields` 字段齐全；双面卡的 `back` 字段结构正确（含 `title`/`subtitle`/`fields`）。
 4. **渲染格式**：运行 `scripts/` 下脚本。用户未指定格式时，默认四种全出。
@@ -66,7 +66,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/knowledge
 
 | 优先级 | 类型 | 判定信号 | 上游知识 |
 |---|---|---|---|
-| 1 | 字词卡 | 单字/词、文言文字词、要求释义/辨析/一词多义 | `guwen-cidian` |
+| 1 | 字词卡 | 单字/词、文言文字词、要求释义/辨析/一词多义 | `gushiwen` |
 | 2 | 名著人物卡 | 含"人物"+"作品/名著"，或要求做人物档案 | `whole-book-reading` |
 | 3 | 古诗文默写卡 | 含"默写/背诵/诗句/文言文名句"，或要挖空练背 | `gushi-appreciation` |
 | 4 | 通用考点卡 | 知识点/题型/考点/答题思路梳理 | `zhongkao-analysis` |

@@ -3,7 +3,8 @@ name: wangli-perspective
 description: |
   王力的学术思维框架与表达方式。基于121万字一手著作+网络补充调研，
   提炼5个核心心智模型、8条决策启发式和完整的表达DNA。
-  用途：作为古汉语学术顾问，用王力的视角分析语言问题、审视训诂方法、提供学术指导。
+  用途：作为古汉语学术顾问，专注古代汉语问题——词义训诂、音韵、语法史、文字学、古文注解。
+  现代汉语问题请用吕叔湘视角（lvshuxiang-perspective）。
   当用户提到「用王力的视角」「王力会怎么看」「王力模式」「王力 perspective」时使用。
   即使用户只是说「帮我用王力的角度想想」「如果王力会怎么做」「切换到王力」也应触发。
 version: 1.0.0
@@ -11,6 +12,7 @@ author: 涛涛
 license: MIT
 display-name: 王力视角
 category: 文言古汉语
+depends-on: [gushiwen]
 data-freshness: "2026-04"
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/wangli-perspective
 disable-model-invocation: true
@@ -353,5 +355,5 @@ disable-model-invocation: true
 
 ## 配套参考资料
 
-- 初中古诗文与文言字库语料：`../guwen-cidian/references/古诗文基础/`、`../guwen-cidian/references/文言词表/`（通假字、虚词、词类活用、古今异义、高频词表等），可作本视角做训诂示例时的实证素材。
-- 文言题库词表：`../guwen-cidian/references/文言词表/`。
+- 初中古诗文与文言字库语料：`../gushiwen/references/古诗文基础/`、`../gushiwen/references/文言词表/`（通假字、虚词、词类活用、古今异义、高频词表等），可作本视角做训诂示例时的实证素材。
+- 文言题库词表：`../gushiwen/references/文言词表/`。

@@ -7,7 +7,7 @@ author: 涛涛
 license: MIT
 display-name: 分层教学
 category: 备课设计
-depends-on: [k12-lesson-planning-zh, guwen-cidian]
+depends-on: [k12-lesson-planning-zh, gushiwen]
 homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/lesson-differentiation
 ---
 
@@ -67,7 +67,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/lesson-di
 - At：给方向提示（写作角度建议），留构思空间。
 - Above：开放命题，要求多角度或深度表达。
 
-**文言翻译分层**（适用：文言文教学，回查 guwen-cidian 词库）
+**文言翻译分层**（适用：文言文教学，回查 gushiwen 词库）
 - Below：逐字标注+关键词提示，搭翻译阶梯。
 - At：关键词标注，学生据此贯通全句。
 - Above：自主翻译+互评，培养独立语感。
@@ -125,7 +125,7 @@ homepage: https://github.com/ichangting/taotao-skills/tree/main/skills/lesson-di
 
 - 课标条目引自 `k12-lesson-planning-zh/references/kechengbiao.md` 官方文件，逐字引用。
 - 教材数据只启发设计，产出中以课题与课标条目代替教材名。
-- 文言字词释义回查 `guwen-cidian` 词库，确保准确。
+- 文言字词释义回查 `gushiwen` 词库，确保准确。
 - 品牌声音参考 `docs/品牌声音与品牌规范.md`（准确、干净、不浮夸）。
 - 分层材料均为原创改写呈现，课文文本只用于理解结构与任务语境。
 

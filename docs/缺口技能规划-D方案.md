@@ -8,8 +8,8 @@
 
 ## 0. 规划原则
 
-1. **补环不重复**：三技能都补现有 12 技能没覆盖的环节，不抢 guwen-cidian（只管字词）、doc-review（只审教师写作）、k12（只出教案）的活。
-2. **单一数据源**：均回查 `guwen-cidian` 词库 + L2 模板库/品牌规范，禁止复制语料。
+1. **补环不重复**：三技能都补现有 12 技能没覆盖的环节，不抢 gushiwen（只管字词）、doc-review（只审教师写作）、k12（只出教案）的活。
+2. **单一数据源**：均回查 `gushiwen` 词库 + L2 模板库/品牌规范，禁止复制语料。
 3. **护栏内建**：作文评语、课件文本、鉴赏文字默认经 `doc-review` 收口（古文引用专项复用 guwen 数据）。
 4. **红线不可破**：创始人在职公办教师 —— **不向学生收费、不替代教师判分、学生数据本地化、不设计任何付费墙**。所有技能定位免费公共资产。
 
@@ -19,8 +19,8 @@
 
 | 拟英文 id | 中文显示名 | category | 解决的核心问题 | 上游依赖(depends-on) | RICE 排序 |
 |---|---|---|---|---|---|
-| `gushi-appreciation` | 古诗文鉴赏 | 文言古汉语 | guwen 只管字词，鉴赏（意象/手法/情感/考法）是真空 | guwen-cidian, doc-review | ② | **✅ 已实现 v1.0.0** |
-| `zuowen-grading` | 作文批改 | 评价考情 | 教师批改量巨大、反馈不及时、标准难统一 | doc-review, guwen-cidian | ① |
+| `gushi-appreciation` | 古诗文鉴赏 | 文言古汉语 | guwen 只管字词，鉴赏（意象/手法/情感/考法）是真空 | gushiwen, doc-review | ② | **✅ 已实现 v1.0.0** |
+| `zuowen-grading` | 作文批改 | 评价考情 | 教师批改量巨大、反馈不及时、标准难统一 | doc-review, gushiwen | ① |
 | `kejian-generator` | 课件生成 | 备课设计 | 备课闭环最后一环（教案→课件）缺失 | k12-lesson-planning-zh, article-illustration, doc-review, 品牌规范 | ③ |
 
 > 命名与分类均对齐 ARCHITECTURE：三个新技能分别落入已有三域，体系保持紧凑，不新增域。
@@ -68,7 +68,7 @@
 3. 评语草稿：提供"鼓励型 / 严谨型"两种语气，教师按需取用。
 4. 升格示例：针对 1–2 处问题给出一段改写示范（不替全篇重写）。
 5. 亮点标注：识别并标出学生写得好的句子/构思，供教师当面肯定。
-6. 古文引用审校：学生作文里的文言/古诗引用回查 `guwen-cidian`。
+6. 古文引用审校：学生作文里的文言/古诗引用回查 `gushiwen`。
 
 **非目标（红线相关，强制）**
 - **不给学生端使用**（不面向学生开放、不做成学生自助批改）。
@@ -131,8 +131,8 @@
 k12-lesson-planning-zh ──┐
                          ├─→ kejian-generator ──→ doc-review(收口)
 article-illustration ───┘
-guwen-cidian ──→ gushi-appreciation ──→ doc-review(古文专项)
-doc-review + guwen-cidian ──→ zuowen-grading
+gushiwen ──→ gushi-appreciation ──→ doc-review(古文专项)
+doc-review + gushiwen ──→ zuowen-grading
 ```
 
 所有 L1 生产类技能 ← L2（guwen 词库 / 品牌规范 / 模板库 / 教材版本）。
